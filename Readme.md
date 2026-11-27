@@ -215,6 +215,22 @@ L'organisation du SI a été imaginée entièrement par le patron de l'entrepris
 
 > Chaque phase est **rattachée à un ou plusieurs blocs** du RNCP40573. Reportez-vous à [`TRACABILITE-COMPETENCES.md`](./documents%20utiles/TRACABILITE-COMPETENCES.md) pour le détail compétence par compétence.
 
+### 📅 Le fil rouge dans votre calendrier — promotion 26-D11
+
+Ce projet ne se traite pas d'un bloc : il court sur toute l'année et se découpe en **cinq temps**, chacun adossé à un cours de votre planning. À chaque fois vous produisez un livrable **fini et soutenable** — pas un brouillon à compléter plus tard.
+
+| # | Cours | Dates | Formateur | Ce que vous produisez |
+|---|---|---|---|---|
+| 1 | Projet : Dossier technique et opérationnel | 30/11 → 03/12/2026 | V. MOMIN | **Dossier technique et opérationnel** (phases 1 et 2) |
+| 2 | Projet : Planification d'un projet informatique | 04/12 → 07/12/2026 | J.-F. VIAL | **Dossier de planification** |
+| 3 | Projet : Dossier de conception d'une appli | 26/01/2027 | V. MOMIN | **Dossier de conception applicative** (phase 4, volet conception et IA) |
+| 4 | Projet : Développement d'une application complète | 29/01/2027 (8 j) | — | **Application** livrée avec ses tests (phase 4, volet réalisation) |
+| 5 | Projet : Programmation d'analyse big data & dossier REX | 15/06/2027 (5 j) | — | **Dossier big data + REX** (phase 3) |
+
+> ⚠️ **L'ordre de traitement suit votre calendrier, pas la numérotation des phases.** Vous traitez les phases **1 et 2** en novembre-décembre, la phase **4** en janvier, et la phase **3** en juin. La phase 3 (architecture analytique, PCA/PRA, migration) s'appuie sur le modèle cible et sur l'application que vous aurez construite entre-temps : c'est ce qui rend le dossier big data défendable.
+
+> 📌 **Deux formateurs, un seul projet.** Les cours 1, 3 et 5 sont animés par V. MOMIN, le cours 2 par J.-F. VIAL. Vous emportez le même contexte d'un cours à l'autre : ne repartez jamais de zéro, reprenez vos livrables précédents.
+
 ### Phase 1 — Auditer l'existant · **BC01**
 
 Auditer la base de données actuelle à partir d'un état des lieux du modèle de données.
@@ -259,6 +275,23 @@ Envisager les briques SI et services, incluant l'IA, permettant de réaliser le 
 
 > 📦 **Livrables :** dossier de conception applicative + maquettes · plan de tests · schéma du programme d'IA · conception du modèle de matching + features.
 
+### 🗓️ La planification du projet — cours 2 · **BC02**
+
+Deuxième temps du fil rouge, à cheval sur le dossier technique et opérationnel que vous venez de remettre. Il ne s'agit pas de « faire un Gantt » : il s'agit de **démontrer que votre projet est pilotable** — que vous savez le découper, l'estimer, l'ordonnancer, le budgéter et en identifier les risques.
+
+Vous partez du périmètre décrit dans le dossier précédent, pas d'un projet imaginaire.
+
+* **WBS** — découpage en lots puis en tâches, jusqu'à un niveau où chaque tâche est estimable et affectable. Chaque tâche porte son **estimation de charge**.
+* **Réseau PERT** — enchaînements, dépendances, **chemin critique** et marges. C'est le chemin critique qui justifie vos priorités, pas l'intuition.
+* **Gantt** — le calendrier qui découle du PERT, avec jalons, dépendances et ressources affectées.
+* **Budget à trois niveaux** — par tâche, par lot, par phase : charge × taux, plus les coûts non humains (hébergement, licences, outillage). Un budget qui ne se raccroche pas à la charge est un budget décoratif.
+* **Plan de charge et lissage** — qui travaille quand, et ce qui se passe quand une ressource est surchargée.
+* **Matrice des risques projet** — gravité × probabilité, avec les mesures de prévention et un plan de repli.
+
+> 📦 **Livrables :** dossier de planification (WBS · PERT · Gantt · budget à 3 niveaux · plan de charge · matrice des risques).
+
+> 💡 Le référentiel de ce cours, le cas et les modèles sont ceux du cours de planification ; reportez-vous à [`PLAN-DE-TESTS.md`](./documents%20utiles/PLAN-DE-TESTS.md) pour les tests et à [`MATRICE-DECISION.md`](./documents%20utiles/MATRICE-DECISION.md) pour les arbitrages.
+
 ---
 
 ## Exigences transverses (obligatoires — tous blocs)
@@ -285,7 +318,16 @@ L'ouverture de la base à une IA (par exemple via un serveur MCP branché sur un
 
 ## Livrables (synthèse)
 
-Lors de chaque phase il conviendra de produire, le cas échéant :
+Vos productions se regroupent en **quatre dossiers** — ce sont les livrables officiels attendus pour le RNCP40573 :
+
+| Dossier | Contenu | Remis à la fin de |
+|---|---|---|
+| **Dossier technique et opérationnel** | Audit et registre d'anomalies, MCD/MLD cible, `migration.sql`, CdCF fonctionnel, CdCF technique (RGPD + accessibilité PSH), note de cadrage | cours 1 — 03/12/2026 |
+| **Dossier de planification** | WBS, PERT, Gantt, budget à 3 niveaux, plan de charge, matrice des risques | cours 2 — 07/12/2026 |
+| **Dossier de conception d'application** | Architecture applicative, maquettes, patterns justifiés, plan de tests, schéma du programme d'IA et features de matching | cours 3 — 26/01/2027 |
+| **Dossier big data & REX** | Schéma analytique (OLAP) et alimentation, dimensionnement 3V, PCA/PRA, plan de migration, retour d'expérience | cours 5 — juin 2027 |
+
+À l'intérieur de ces dossiers, lors de chaque phase, il conviendra de produire, le cas échéant :
 
 * les schémas de modélisation (MCD complets avec cardinalités, relations… entre autres schémas)
 * les scripts SQL correspondant au SGBD choisi le cas échéant
