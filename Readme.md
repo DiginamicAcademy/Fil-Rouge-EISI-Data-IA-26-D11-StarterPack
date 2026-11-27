@@ -231,6 +231,45 @@ Ce projet ne se traite pas d'un bloc : il court sur toute l'année et se découp
 
 > 📌 **Deux formateurs, un seul projet.** Les cours 1, 3 et 5 sont animés par V. MOMIN, le cours 2 par J.-F. VIAL. Vous emportez le même contexte d'un cours à l'autre : ne repartez jamais de zéro, reprenez vos livrables précédents.
 
+### 📦 Dossier 1 — Dossier technique et opérationnel · cours 1 · **BC01 · BC02 · BC05**
+
+C'est le socle : tout ce que vous produirez ensuite s'appuie dessus. Il ne s'agit pas de « documenter l'existant » mais de **démontrer que vous avez compris le métier mieux que le SI actuel** — et que votre modèle cible le porte.
+
+Les phases 1 et 2 ci-dessous décrivent le contenu ; voici les attendus formels.
+
+#### Les huit pièces attendues
+
+| Pièce | Ce qu'on attend précisément |
+|---|---|
+| **1. Cartographie du SI hérité** | Le schéma tel qu'il est, **sans le corriger** : les trois tables, leurs relations, et une lecture critique de ce qu'il ne peut pas représenter. Un diagramme lisible plus trois phrases de diagnostic valent mieux qu'une page de paraphrase. |
+| **2. Registre des anomalies et des risques** | Chaque annotation `-- [consultant]` est **instruite**, pas recopiée : fondée ou non, qualifiée (structure / donnée / règle métier), priorisée (critique / majeure / mineure) et suivie de **ce que vous décidez d'en faire**. L'incohérence métier réelle se trouve dans les **données**, pas dans les commentaires. |
+| **3. MCD / MLD cible** | Le modèle complet du métier décrit dans ce Readme : clients, chasseurs, mandats, demandes structurées, biens, visites, offres, actes, honoraires, barèmes, performance. **Cardinalités explicites**. Refusé : une simple scission de `utilisateurs`. |
+| **4. `migration.sql`** | Script exécutable sur le SGBD que vous avez choisi, qui part des fixtures, crée le modèle cible et **reprend les données existantes**. Il doit s'exécuter sans erreur sur une base neuve. |
+| **5. CdCF fonctionnel** | Périmètre, acteurs, parcours, règles métier et exigences fonctionnelles **numérotées et testables**. Une exigence qu'on ne peut pas vérifier n'est pas une exigence. |
+| **6. CdCF technique** | Contraintes techniques, sécurité, RGPD, accessibilité PSH et exigences non fonctionnelles **mesurables** (performance, disponibilité, sauvegarde). |
+| **7. Note de cadrage** | Contexte, objectifs, périmètre **et hors-périmètre assumé**, acteurs, contraintes, risques, macro-planning. Refusé : une note qui paraphrase le Readme. |
+| **8. Les quatre notes transverses** | RGPD (registre de traitement), éco-conception, accessibilité PSH, souveraineté & sécurité des données. Elles sont **dans ce dossier** — pas renvoyées à plus tard. |
+
+#### Les quatre invariants vérifiés à la correction
+
+1. **Couverture métier** — chaque élément du parcours décrit plus haut (les neuf étapes du particulier, le parcours du chasseur, le calcul de rémunération) se retrouve dans le modèle ou dans le CDC. Ce qui n'est pas couvert doit être **explicitement déclaré hors périmètre**.
+2. **Reprise des données** — votre `migration.sql` doit rendre une base cible contenant les **24 utilisateurs, 18 mandats et 10 secteurs** des fixtures. Une ligne perdue, c'est un client perdu.
+3. **Suite donnée aux anomalies** — chaque anomalie du registre a une conclusion : corrigée par le modèle, tranchée dans le CDC, ou documentée comme dette assumée. Un registre sans suite est un inventaire.
+4. **Cohérence des identifiants** — mêmes noms de tables et de colonnes dans le MCD, le MLD, le SQL et le CDC. Quatre documents qui se contredisent se corrigent comme un seul.
+
+#### Les pièges qui coûtent des points
+
+- Un **MCD qui redessine les trois tables existantes** : le métier n'y est pas.
+- Un `migration.sql` qui **`DROP` et recrée** sans reprendre les données : ce n'est pas une migration, c'est une remise à zéro.
+- Des **exigences non numérotées**, donc ni traçables ni vérifiables.
+- Une **note de cadrage qui recopie ce Readme** au lieu de trancher un périmètre.
+- Des **notes transverses génériques**, reprises du cours et sans lien avec le projet.
+- **L'incohérence métier réelle non trouvée** — c'est elle qui distingue un audit d'une relecture.
+
+#### Forme et rendu
+
+Un dossier unique `DOSSIER-TECHNIQUE-OPERATIONNEL-<nom-equipe>.pdf` (ou `.md`), avec page de garde et sommaire, **plus le fichier `migration.sql` livré à part**. Rendu à la fin du cours 1, le **03/12/2026**. La pondération détaillée figure dans la grille d'évaluation remise avec le sujet.
+
 ### Phase 1 — Auditer l'existant · **BC01**
 
 Auditer la base de données actuelle à partir d'un état des lieux du modèle de données.
