@@ -25,28 +25,27 @@
 
 On **dénormalise volontairement** (l'inverse de l'OLTP) : une table de **faits** centrale contenant les **mesures** (les nombres qu'on veut analyser), entourée de tables de **dimensions** (les axes selon lesquels on analyse). On assume la redondance parce qu'on privilégie la **vitesse de lecture**.
 
+> L'exemple ci-dessous porte sur un **domaine neutre** (une chaîne de magasins) : il montre la structure, pas votre schéma.
+
 ```mermaid
 erDiagram
-    DIM_TEMPS     ||--o{ FAIT_VENTES : "quand"
-    DIM_CHASSEUR  ||--o{ FAIT_VENTES : "qui"
-    DIM_CLIENT    ||--o{ FAIT_VENTES : "pour qui"
-    DIM_BIEN      ||--o{ FAIT_VENTES : "quoi"
-    DIM_SECTEUR   ||--o{ FAIT_VENTES : "ou"
+    DIM_TEMPS   ||--o{ FAIT_VENTES : "quand"
+    DIM_MAGASIN ||--o{ FAIT_VENTES : "ou"
+    DIM_PRODUIT ||--o{ FAIT_VENTES : "quoi"
+    DIM_CLIENT  ||--o{ FAIT_VENTES : "a qui"
     FAIT_VENTES {
         int     id_vente PK
         int     fk_temps FK
-        int     fk_chasseur FK
+        int     fk_magasin FK
+        int     fk_produit FK
         int     fk_client FK
-        int     fk_bien FK
-        int     fk_secteur FK
-        decimal montant_bien
-        decimal honoraires
-        decimal commission_chasseur
-        int     nb_visites_avant_achat
-        int     delai_semaines
-        bool    mandat_exclusif
+        decimal montant
+        int     quantite
+        decimal marge
     }
 ```
+
+> **À vous** : quelles **dimensions** et quelles **mesures** pour piloter votre projet ? Une mesure est un nombre qu'on additionne ou qu'on moyenne (un montant, un délai, un nombre) ; une dimension est un axe par lequel on le découpe (le temps, la personne, le lieu, le type). Partez de la question métier — *« que veut-on savoir ? »* — et déduisez-en le schéma, jamais l'inverse.
 
 * **Étoile (star)** : dimensions dénormalisées (plates). Simple, très rapide. Le choix par défaut.
 * **Flocon (snowflake)** : dimensions re-normalisées en sous-tables. Moins de redondance, plus de jointures. À réserver aux dimensions complexes.
@@ -85,20 +84,21 @@ flowchart LR
 
 ### Exemple concret d'alimentation
 
-Peupler `FAIT_VENTES` à partir de l'OLTP revient à écrire une requête de ce genre (à adapter) :
+Peupler la table de faits à partir de l'OLTP revient à écrire un `INSERT ... SELECT` de ce genre — exemple sur le **domaine neutre** ci-dessus, à transposer avec vos propres tables :
 
 ```sql
-INSERT INTO olap.fait_ventes (fk_temps, fk_chasseur, montant_bien, commission_chasseur, delai_semaines)
+INSERT INTO olap.fait_ventes (fk_temps, fk_magasin, fk_produit, montant, quantite)
 SELECT
     t.id,
-    p.chasseur_id,
-    p.montant_bien,
-    p.commission_chasseur,
-    FLOOR(DATEDIFF(p.date_achat, m.date_signature) / 7)  -- délai en semaines
-FROM oltp.paiements p
-JOIN oltp.mandats  m ON m.id = p.mandat_id
-JOIN olap.dim_temps t ON t.date = p.date_achat;
+    v.magasin_id,
+    v.produit_id,
+    v.prix_unitaire * v.quantite,   -- la mesure se calcule ici, pas dans l'OLTP
+    v.quantite
+FROM oltp.ventes v
+JOIN olap.dim_temps t ON t.date = v.date_vente;
 ```
+
+> Les trois gestes à savoir refaire : **extraire** les lignes utiles, **transformer** (calculer la mesure, résoudre les clés de dimensions), **charger** dans la table de faits. Quelle que soit la syntaxe, c'est toujours cette chaîne.
 
 ---
 

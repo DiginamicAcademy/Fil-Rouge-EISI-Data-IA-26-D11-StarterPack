@@ -37,18 +37,19 @@ Pour chaque entité reliée à une association, on se demande : *« une occurren
 | **(0,n)** | zéro ou plusieurs fois |
 | **(1,n)** | une ou plusieurs fois |
 
-> Exemple : « un CLIENT (1,n) SIGNE (1,1) un MANDAT » se lit : un client signe au moins un mandat (sinon ce n'est pas un client), et un mandat appartient à exactement un client.
+> Exemple : « un CLIENT (0,n) SIGNE (1,1) un MANDAT » se lit : un client peut avoir plusieurs mandats — **ou aucun pour l'instant** — et un mandat appartient à exactement un client. Les cardinalités minimales se vérifient sur les **données réelles** : un client sans mandat existe, votre modèle doit l'accepter.
 
 ---
 
 ## Exemple de MCD (extrait du projet)
 
+> Extrait **partiel** : il montre la notation et quelques entités de l'existant. Le modèle complet, et surtout les entités qui manquent, sont votre travail.
+
 ```mermaid
 erDiagram
     CLIENT   ||--o{ MANDAT : signe
     CHASSEUR ||--o{ MANDAT : execute
-    MANDAT   ||--|{ DEMANDE_VERSION : "historise"
-    DEMANDE_VERSION ||--o{ PRESENTATION : "sert de base a"
+    MANDAT   ||--o{ PRESENTATION : donne lieu a
     BIEN     ||--o{ PRESENTATION : concerne
     CLIENT {
         int id_client PK
@@ -62,19 +63,9 @@ erDiagram
         date date_fin
         bool exclusif
     }
-    DEMANDE_VERSION {
-        int id_version PK
-        int id_mandat FK
-        int no_version
-        datetime date_modification
-        int modifie_par FK
-        string motif
-        int surface_min
-        int budget_max
-        int nb_pieces_min
-        bool est_courante
-    }
 ```
+
+> ❓ Les **critères de recherche** (surface, budget, pièces, secteur, type de bien, DPE) ne figurent nulle part ci-dessus — ils sont aujourd'hui noyés dans du texte libre. Où les placer, et comment faire pour qu'ils évoluent sans perdre l'historique ? C'est l'objet du cas ci-dessous.
 
 > Les cardinalités Mermaid : `||--o{` = (1,1) d'un côté, (0,n) de l'autre ; `||--|{` = (1,1) d'un côté, (1,n) de l'autre (au moins une occurrence). Ici, **un mandat a au moins une version de demande** (la version initiale) et en accumule d'autres à chaque changement.
 
@@ -86,15 +77,18 @@ erDiagram
 
 Dans la vraie vie : le client formule une demande initiale, le chasseur la remanie parfois avant la signature, **puis cette demande évolue au fil du mandat** (le budget monte, le secteur s'élargit, on renonce au balcon…). Si on écrase la demande à chaque changement, **on perd l'information**. Or savoir *comment* et *pourquoi* une recherche a évolué a de la valeur (pour le chasseur, pour la performance, pour l'IA).
 
-La solution est l'**historisation** : au lieu d'une seule ligne « demande » qu'on modifie, on conserve **une version par état successif**.
+Une seule ligne « demande » qu'on modifie à chaque changement **écrase le passé**. Or savoir *comment* et *pourquoi* une recherche a évolué a de la valeur : pour le chasseur qui reprend un dossier, pour la mesure de performance, et pour l'IA qui apprendra de ces évolutions.
 
-* Chaque **version** de demande enregistre : le mandat concerné, un numéro de version, la **date** du changement, **qui** l'a fait (`modifie_par`), le **motif**, et les critères de recherche de ce moment-là.
-* Un indicateur `est_courante` (ou la version au numéro le plus élevé) repère la version active.
-* On **n'efface jamais** une version : on en ajoute une nouvelle. L'historique est ainsi complet et daté.
+> 🧠 **Principe général : ne jamais écraser une donnée dont l'évolution compte.** On conserve des états datés plutôt que de modifier en place — même réflexe que pour un journal de décisions ou un historique de paiements.
 
-> 🧠 **Principe général : ne jamais écraser une donnée dont l'évolution compte.** On ajoute une ligne datée plutôt que de modifier en place. C'est le même réflexe que pour un journal de décisions ou un historique de paiements.
+**À vous de trancher, et de le justifier dans votre MCD :**
 
-Conséquence sur les cardinalités : **un mandat est lié à plusieurs versions de demande** (au moins une, la version initiale) → relation (1,1)–(1,n). C'est ce que traduit le `||--|{` du diagramme ci-dessus.
+* **quelle structure** conserve les états successifs d'une demande — une table dédiée, des colonnes d'historique, un journal ? — et quels sont ses attributs ;
+* **ce qu'il faut enregistrer** pour que l'historique soit exploitable : à quelle date, à l'initiative de qui, et surtout **pour quel motif** le critère a changé ;
+* **comment on repère** l'état courant, sans ambiguïté ni doublon ;
+* **quelles cardinalités** en découlent entre le mandat et les états de la demande — et si elles tiennent sur les données existantes.
+
+Plusieurs structures sont défendables : c'est l'argumentation qui départage. Ce qui ne l'est pas, c'est une demande qu'on écrase sans laisser de trace.
 ---
 
 ## Du MCD au MLD : les règles de passage

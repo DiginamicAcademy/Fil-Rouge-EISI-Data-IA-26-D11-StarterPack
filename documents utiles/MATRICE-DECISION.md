@@ -21,20 +21,22 @@ Quand plusieurs solutions sont possibles (quel type d'architecture ? quel SGBD ?
 
 ---
 
-## Exemple (choix d'architecture, Phase 3)
+## Exemple — sur un **domaine neutre**
 
 > Barème : poids de 1 à 5, note de 1 à 5. Score d'une case = note × poids.
+> L'exemple porte sur une **association sportive** qui doit choisir où héberger son site : il montre la forme, pas votre décision.
 
-| Critère | Poids | Option A : tout dans une base | Option B : OLTP + OLAP séparés | Option C : microservices |
+| Critère | Poids | Option A : hébergement mutualisé | Option B : serveur dédié | Option C : cloud managé |
 | --- | --- | --- | --- | --- |
-| Performance sous charge | 5 | 2 → 10 | 5 → 25 | 4 → 20 |
-| Simplicité de mise en œuvre | 3 | 5 → 15 | 3 → 9 | 1 → 3 |
-| Scalabilité internationale | 5 | 1 → 5 | 4 → 20 | 5 → 25 |
-| Coût / éco-conception | 3 | 4 → 12 | 3 → 9 | 2 → 6 |
-| Sécurité / RGPD | 4 | 2 → 8 | 4 → 16 | 4 → 16 |
-| **TOTAL** | | **50** | **79** | **70** |
+| Coût annuel | 4 | 5 → 20 | 3 → 12 | 2 → 8 |
+| Temps de mise en œuvre | 3 | 5 → 15 | 2 → 6 | 4 → 12 |
+| Maîtrise technique | 2 | 2 → 4 | 5 → 10 | 3 → 6 |
+| Réversibilité | 3 | 3 → 9 | 4 → 12 | 2 → 6 |
+| **TOTAL** | | **48** | **40** | **32** |
 
-> Lecture : l'option B l'emporte ici, mais la décision doit être **justifiée** (« on retient B car elle équilibre performance, scalabilité et sécurité sans la complexité des microservices, prématurée à ce stade »).
+> Lecture : l'option A l'emporte, mais la décision doit être **justifiée** : « on retient A pour son coût et sa mise en œuvre immédiate ; la réversibilité, moins bonne, est acceptée parce que le volume reste faible ».
+
+**À vous** : quels critères retenez-vous pour votre projet, avec quels poids, et pourquoi ceux-là ? Un critère sans poids justifié est un critère décoratif.
 
 ---
 
