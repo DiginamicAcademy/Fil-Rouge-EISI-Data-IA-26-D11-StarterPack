@@ -19,8 +19,10 @@ Trois types de documents cohabitent :
 | Document | Type | À quoi ça sert | Quand · Bloc |
 | --- | --- | --- | --- |
 | [`MODELE-SWOT.md`](./MODELE-SWOT.md) | Fiche + modèle | Diagnostic stratégique (Forces / Faiblesses / Opportunités / Menaces) avant une décision | Phase 1 & 3 · **BC01** |
+| [`REGISTRE-ANOMALIES.md`](./REGISTRE-ANOMALIES.md) | Fiche + modèle | **Instruire** les constats d'audit : fondés ou non, type, gravité, preuve, et suite décidée | Phase 1 · **BC01** |
 | [`NOTE-DE-CADRAGE.md`](./NOTE-DE-CADRAGE.md) | Fiche + modèle | Lancer officiellement le projet : objectifs, périmètre, livrables, jalons, risques | Phase 2 · **BC02** |
-| [`CAHIER-DES-CHARGES-TECHNIQUE.md`](./CAHIER-DES-CHARGES-TECHNIQUE.md) | Fiche + exemple | Traduire la note de cadrage en exigences techniques vérifiables (fonctionnelles, RGPD, accessibilité, perf…) | Phase 2-4 · **BC02** |
+| [`CAHIER-DES-CHARGES-FONCTIONNEL.md`](./CAHIER-DES-CHARGES-FONCTIONNEL.md) | Fiche + modèle | Écrire **ce que le système doit faire** : acteurs, parcours, règles métier, exigences numérotées et testables | Phase 2 · **BC02** |
+| [`CAHIER-DES-CHARGES-TECHNIQUE.md`](./CAHIER-DES-CHARGES-TECHNIQUE.md) | Fiche + exemple | Écrire **comment il doit le faire** : contraintes techniques, sécurité, RGPD, accessibilité, performances mesurables | Phase 2-4 · **BC02** |
 | [`MATRICE-DECISION.md`](./MATRICE-DECISION.md) | Fiche + modèle | Choisir entre plusieurs options de façon rationnelle et traçable (critères pondérés) | Tout choix important · **BC01** |
 | [`RACI.md`](./RACI.md) | Fiche + modèle | Clarifier qui fait quoi (Réalise / Autorité / Consulté / Informé) | Dès le lancement · **BC02** |
 | [`JOURNAL-DE-DECISIONS.md`](./JOURNAL-DE-DECISIONS.md) | Fiche + modèle | Garder la trace de chaque choix structurant (format ADR) | En continu · **BC02** |
@@ -45,6 +47,7 @@ Trois types de documents cohabitent :
 | --- | --- | --- | --- |
 | [`REGISTRE-RGPD.md`](./REGISTRE-RGPD.md) | Fiche + modèle | Documenter les traitements de données personnelles (finalité, base légale, durée) | Phase 2-4 · **BC02/03/05** |
 | [`NOTE-ECO-CONCEPTION.md`](./NOTE-ECO-CONCEPTION.md) | Fiche + modèle | Réduire l'empreinte (dont l'arbitrage des sauvegardes multi-fréquences) | Phase 3 · **BC01/03/05** |
+| [`NOTE-ACCESSIBILITE-PSH.md`](./NOTE-ACCESSIBILITE-PSH.md) | Fiche + modèle | Rendre l'espace acquéreur utilisable par tous (contraste, clavier, cibles, alternatives textuelles) | Phase 2 · **BC02/03** |
 | [`SOUVERAINETE-SECURITE-IA.md`](./SOUVERAINETE-SECURITE-IA.md) | Fiche + modèle | Sécuriser l'ouverture des données à l'IA (lecture seule, anonymisation) | Phase 4 · **BC05** |
 | [`PCA-PRA-MIGRATION.md`](./PCA-PRA-MIGRATION.md) | Fiche + modèle | Continuité, reprise après sinistre, migration de l'ancien vers le nouveau SI | Phase 3 · **BC02** |
 
