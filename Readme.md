@@ -263,7 +263,7 @@ Ces attendus disent **ce qui doit tenir** dans votre dossier, pas **comment** le
 
 #### Forme et rendu
 
-Un dossier unique `DOSSIER-TECHNIQUE-OPERATIONNEL-<nom-equipe>.pdf` (ou `.md`), avec page de garde et sommaire, **plus le fichier `migration.sql` livré à part**. Rendu à la fin du cours 1, le **03/12/2026**. La pondération détaillée figure dans la grille d'évaluation remise avec le sujet.
+Un dossier unique `DOSSIER-TECHNIQUE-OPERATIONNEL-<nom-equipe>.pdf` (ou `.md`), avec page de garde et sommaire, **plus le fichier `migration.sql` livré à part**. Rendu à la fin du cours 1, le **03/12/2026**.
 
 ### Phase 1 — Auditer l'existant · **BC01**
 
@@ -336,7 +336,7 @@ Ces attendus disent **ce qui doit tenir**, pas **comment** le produire. Le déco
 
 #### Forme et rendu
 
-Un dossier unique, avec page de garde et sommaire : `DOSSIER-PLANIFICATION-<nom-equipe>.pdf` (ou `.md`). Les diagrammes doivent être **lisibles à l'écran comme à l'impression** — un PERT illisible est un PERT absent. Rendu à la fin du cours 2, le **07/12/2026**. La pondération détaillée figure dans la grille d'évaluation remise avec le sujet.
+Un dossier unique, avec page de garde et sommaire : `DOSSIER-PLANIFICATION-<nom-equipe>.pdf` (ou `.md`). Les diagrammes doivent être **lisibles à l'écran comme à l'impression** — un PERT illisible est un PERT absent. Rendu à la fin du cours 2, le **07/12/2026**.
 
 > 💡 Le référentiel, le cas et les gabarits du cours de planification s'appliquent ici : WBS, PERT, Gantt et budget à trois niveaux ont été vus en séance, réutilisez vos modèles.
 
