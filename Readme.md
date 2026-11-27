@@ -242,12 +242,12 @@ Les phases 1 et 2 ci-dessous décrivent le contenu ; voici les attendus formels.
 | Pièce | Ce qu'on attend précisément |
 |---|---|
 | **1. Cartographie du SI hérité** | Le schéma tel qu'il est, **sans le corriger** : les trois tables, leurs relations, et une lecture critique de ce qu'il ne peut pas représenter. Un diagramme lisible plus trois phrases de diagnostic valent mieux qu'une page de paraphrase. |
-| **2. Registre des anomalies et des risques** | Chaque annotation `-- [consultant]` est **instruite**, pas recopiée : fondée ou non, qualifiée (structure / donnée / règle métier), priorisée (critique / majeure / mineure) et suivie de **ce que vous décidez d'en faire**. L'incohérence métier réelle se trouve dans les **données**, pas dans les commentaires. |
-| **3. MCD / MLD cible** | Le modèle complet du métier décrit dans ce Readme : clients, chasseurs, mandats, demandes structurées, biens, visites, offres, actes, honoraires, barèmes, performance. **Cardinalités explicites**. Refusé : une simple scission de `utilisateurs`. |
+| **2. Registre des anomalies et des risques** | Chaque annotation `-- [consultant]` est **instruite**, pas recopiée : fondée ou non, qualifiée (structure / donnée / règle métier), priorisée (critique / majeure / mineure) et suivie de **ce que vous décidez d'en faire**. Une incohérence métier réelle s'y cache : à vous de l'établir, de la prouver et d'en tirer une conséquence de modélisation. |
+| **3. MCD / MLD cible** | Le modèle complet du métier décrit dans ce Readme — **à vous d'en établir les entités** à partir des parcours et des règles métier, pas à partir du schéma existant. **Cardinalités explicites** et contraintes d'intégrité justifiées. |
 | **4. `migration.sql`** | Script exécutable sur le SGBD que vous avez choisi, qui part des fixtures, crée le modèle cible et **reprend les données existantes**. Il doit s'exécuter sans erreur sur une base neuve. |
 | **5. CdCF fonctionnel** | Périmètre, acteurs, parcours, règles métier et exigences fonctionnelles **numérotées et testables**. Une exigence qu'on ne peut pas vérifier n'est pas une exigence. |
 | **6. CdCF technique** | Contraintes techniques, sécurité, RGPD, accessibilité PSH et exigences non fonctionnelles **mesurables** (performance, disponibilité, sauvegarde). |
-| **7. Note de cadrage** | Contexte, objectifs, périmètre **et hors-périmètre assumé**, acteurs, contraintes, risques, macro-planning. Refusé : une note qui paraphrase le Readme. |
+| **7. Note de cadrage** | Contexte, objectifs, périmètre **et hors-périmètre assumé**, acteurs, contraintes, risques, macro-planning. Une note qui paraphrase ce Readme ne cadre rien. |
 | **8. Les quatre notes transverses** | RGPD (registre de traitement), éco-conception, accessibilité PSH, souveraineté & sécurité des données. Elles sont **dans ce dossier** — pas renvoyées à plus tard. |
 
 #### Les quatre invariants vérifiés à la correction
@@ -257,14 +257,9 @@ Les phases 1 et 2 ci-dessous décrivent le contenu ; voici les attendus formels.
 3. **Suite donnée aux anomalies** — chaque anomalie du registre a une conclusion : corrigée par le modèle, tranchée dans le CDC, ou documentée comme dette assumée. Un registre sans suite est un inventaire.
 4. **Cohérence des identifiants** — mêmes noms de tables et de colonnes dans le MCD, le MLD, le SQL et le CDC. Quatre documents qui se contredisent se corrigent comme un seul.
 
-#### Les pièges qui coûtent des points
+#### Le niveau d'exigence, pas la solution
 
-- Un **MCD qui redessine les trois tables existantes** : le métier n'y est pas.
-- Un `migration.sql` qui **`DROP` et recrée** sans reprendre les données : ce n'est pas une migration, c'est une remise à zéro.
-- Des **exigences non numérotées**, donc ni traçables ni vérifiables.
-- Une **note de cadrage qui recopie ce Readme** au lieu de trancher un périmètre.
-- Des **notes transverses génériques**, reprises du cours et sans lien avec le projet.
-- **L'incohérence métier réelle non trouvée** — c'est elle qui distingue un audit d'une relecture.
+Ces attendus disent **ce qui doit tenir** dans votre dossier, pas **comment** le produire. Le découpage du modèle, la qualification des anomalies, la priorisation et la délimitation du périmètre sont vos décisions — et ce sont elles qui seront interrogées en soutenance. Un dossier qui coche les cases sans avoir fait ces choix se voit tout de suite.
 
 #### Forme et rendu
 
@@ -322,12 +317,12 @@ Deuxième temps du fil rouge, à cheval sur le dossier technique et opérationne
 
 | Pièce | Ce qu'on attend précisément |
 |---|---|
-| **1. WBS** | Découpage en **lots** (6 à 8 au maximum), puis en **tâches affectables**. Trois niveaux au plus. Chaque tâche porte : un identifiant, un libellé à l'infinitif, son **livrable**, sa **charge en jours-homme** et sa **ressource**. Aucune tâche de plus de 5 j/h, aucune tâche fourre-tout. |
+| **1. WBS** | Un découpage en **lots** puis en **tâches affectables**, dont vous justifiez la granularité : trop grosse, une tâche n'est pas estimable ; trop fine, elle n'est plus pilotable. Chaque tâche porte un identifiant, un libellé à l'infinitif, son **livrable**, sa **charge en jours-homme** et sa **ressource**. |
 | **2. Réseau PERT** | Dépendances entre tâches (fin → début), **chemin critique identifié visuellement**, **marges libres et totales calculées**. Au moins une **parallélisation justifiée** : deux tâches menées de front, avec la raison. |
-| **3. Gantt** | Construit **à partir du PERT** : chaque date doit s'expliquer par une dépendance, pas par un placement à la main. Au moins **quatre jalons** (fin d'audit, modèle cible validé, conception figée, mise en service). Ressources affectées visibles. |
+| **3. Gantt** | Construit **à partir du PERT** : chaque date doit s'expliquer par une dépendance, pas par un placement à la main. Des **jalons** qui marquent les décisions du projet, pas les tâches. Ressources affectées visibles. |
 | **4. Budget à 3 niveaux** | Niveau 1 par tâche (charge × taux), niveau 2 par lot, niveau 3 par phase et total projet. **Table des taux utilisés**, avec leur justification. **Coûts non humains** listés à part : hébergement, licences, outillage. |
 | **5. Plan de charge** | Histogramme charge × ressource × semaine. Vous **identifiez les surcharges** et proposez un **lissage** : décalage, renfort, ou arbitrage de périmètre assumé. Un plan de charge plat, sans commentaire, ne démontre rien. |
-| **6. Matrice des risques** | Au moins **huit risques**, chacun avec probabilité, gravité, criticité, mesure de prévention, plan de repli et **un responsable nommé**. Les risques génériques (« retard », « dépassement ») sont refusés : un risque se rattache à une tâche ou à un lot précis. |
+| **6. Matrice des risques** | Les risques du projet, chacun avec probabilité, gravité, criticité, mesure de prévention, plan de repli et **un responsable nommé**. Un risque générique (« retard », « dépassement ») ne se pilote pas : il se rattache à une tâche ou à un lot précis. |
 
 #### Les trois invariants vérifiés à la correction
 
@@ -335,13 +330,9 @@ Deuxième temps du fil rouge, à cheval sur le dossier technique et opérationne
 2. **Cohérence de graphe** — chaque tâche du WBS apparaît une fois et une seule dans le PERT et dans le Gantt. Ni tâche orpheline, ni tâche fantôme.
 3. **Traçabilité des hypothèses** — jours travaillés par mois, taux horaires, durée d'une semaine type. Une hypothèse non écrite est une hypothèse indéfendable en soutenance.
 
-#### Les pièges qui coûtent des points
+#### Le niveau d'exigence, pas la solution
 
-- Un **Gantt sans PERT** : sans chemin critique, vous ignorez ce qui décide réellement du délai.
-- Des **charges au doigt mouillé**, sans hypothèse de taux ni de productivité.
-- Un **budget décoratif**, non rattaché aux charges.
-- Un **WBS qui recopie les phases de ce Readme** au lieu de découper en tâches réelles.
-- Des **risques hors sol**, sans lien avec une tâche et sans responsable.
+Ces attendus disent **ce qui doit tenir**, pas **comment** le produire. Le découpage, les estimations, l'ordonnancement et les arbitrages de charge sont vos décisions — et ce sont elles qui seront interrogées en soutenance.
 
 #### Forme et rendu
 
