@@ -21,9 +21,11 @@ Sans tests, on livre à l'aveugle : on croit que ça marche. Les tests transform
 
 Chaque cas suit le schéma **Given / When / Then** (Étant donné / Quand / Alors) :
 
-* **Given** (contexte) : l'état de départ. *« Étant donné un bien à 300 000 € et un barème 2,5 % »*
-* **When** (action) : ce qu'on déclenche. *« Quand on calcule la commission »*
-* **Then** (résultat attendu) : ce qu'on doit obtenir. *« Alors la commission = 7 500 € »*
+* **Given** (contexte) : l'état de départ. *« Étant donné un bien à 300 000 € et les paramètres d'honoraires en vigueur »*
+* **When** (action) : ce qu'on déclenche. *« Quand on calcule les honoraires »*
+* **Then** (résultat attendu) : ce qu'on doit obtenir. *« Alors les honoraires s'élèvent à 10 500 € »*
+
+> 🔎 Le « résultat attendu » d'un cas de test se calcule **toujours** à partir des paramètres du projet, jamais d'un ordre de grandeur supposé. Vérifiez votre oracle avant de le publier : un cas de test faux fait échouer un code juste.
 
 ---
 
@@ -31,8 +33,8 @@ Chaque cas suit le schéma **Given / When / Then** (Étant donné / Quand / Alor
 
 | ID | Type | Ce qu'on teste | Given (contexte) | When (action) | Then (attendu) | Résultat obtenu | Statut |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T01 | unitaire | calcul commission | bien 300k€, barème 2,5% | calcul commission | 7 500 € | _…_ | ⬜ |
-| T02 | fonctionnel | passer une commande | stock=5, client valide | créer commande de 2 | commande créée, stock=3, facture émise | _…_ | ⬜ |
+| T01 | unitaire | calcul des honoraires | bien à 300 000 €, paramètres en vigueur | calcul des honoraires | 10 500 € | _…_ | ⬜ |
+| T02 | fonctionnel | parcours complet d'une vente | mandat signé, visites enregistrées, acte authentique signé | calcul de la rémunération | montant conforme au barème | _…_ | ⬜ |
 | T03 | unitaire | date_fin mandat | signature 2026-01-10 | calcul date_fin | 2026-07-10 (+6 mois) | _…_ | ⬜ |
 | _…_ | | | | | | | ⬜ |
 

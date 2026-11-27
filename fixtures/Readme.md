@@ -36,8 +36,11 @@ Le schéma hérité ne contient que **`secteurs`, `utilisateurs`, `mandats`**. C
 Les deux scripts sont **rejouables** : ils commencent par un `DROP` de la database (MariaDB) ou du schéma (PostgreSQL). Les rejouer **efface** ce que vous auriez ajouté — travaillez dans vos propres fichiers.
 
 ```bash
+# depuis la RACINE du dépôt (le docker-compose.yml s'y trouve)
 docker compose up -d
 ```
+
+Les deux conteneurs démarrent avec le jeu de données à importer ensuite : MariaDB sur le port 3306, PostgreSQL sur le port 5433 (base `DB_Cours`).
 
 ### MariaDB / MySQL
 
