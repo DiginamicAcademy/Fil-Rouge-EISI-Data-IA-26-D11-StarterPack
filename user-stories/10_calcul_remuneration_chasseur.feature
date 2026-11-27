@@ -186,9 +186,9 @@ Fonctionnalité: Calcul de la rémunération du chasseur
       Mais aucune part des honoraires n'est rémunérée aux taux des tranches inférieures
 
     Scénario: Le barème retenu est celui en vigueur à la date de l'acte authentique
-      Étant donné un barème par défaut fixant la tranche 350000 à 499999 € à 40 % jusqu'au "2026-06-30"
-      Et un barème par défaut fixant cette même tranche à 38 % à partir du "2026-07-01"
-      Quand la rémunération est calculée pour un acte signé le "2026-07-30"
+      Étant donné un barème par défaut fixant la tranche 350000 à 499999 € à 40 % jusqu'au "2026-08-31"
+      Et un barème par défaut fixant cette même tranche à 38 % à partir du "2026-09-01"
+      Quand la rémunération est calculée pour un acte signé le "2026-09-20"
       Alors le taux de base retenu est de 38 %
 
     Scénario: Un barème propre au chasseur prévaut sur le barème par défaut
@@ -254,6 +254,7 @@ Fonctionnalité: Calcul de la rémunération du chasseur
 
     Scénario: Calcul de bout en bout d'une rémunération
       Étant donné un mandat exclusif signé le "2025-11-14" par le chasseur "Bruno"
+      Et que ce mandat a été renouvelé le "2026-05-14" et court jusqu'au "2026-11-14"
       Et que "Bruno" a 3 années d'ancienneté révolues
       Et qu'il a réalisé 4 ventes et signé 9 mandats dans les douze derniers mois
       Et que le client a effectué 5 visites avant l'achat
@@ -292,9 +293,9 @@ Fonctionnalité: Calcul de la rémunération du chasseur
       Alors les compteurs de ventes réussies et de mandats signés sur douze mois sont mis à jour
       Et le nouveau score sert de base au calcul de la prochaine rémunération
 
-    Scénario: Un mandat arrivé à échéance sans vente dégrade le score du chasseur
+    Scénario: Un mandat arrivé à échéance sans vente ne dégrade pas le score du chasseur
       Étant donné un mandat signé le "2025-11-14" et arrivé à échéance le "2026-05-14" sans vente
       Quand les indicateurs de performance du chasseur sont recalculés
       Alors le mandat reste compté dans le nombre de mandats signés
       Mais aucune vente n'est comptée pour ce mandat
-      Et le score de performance du chasseur est recalculé à la baisse
+      Et le score de performance du chasseur n'est pas abaissé du fait de cette échéance

@@ -234,7 +234,7 @@ La chaîne d'arrondi doit être fixée explicitement, sinon deux implémentation
 
 ## 10. Exemple chiffré complet
 
-**Situation.** Bruno, 3 ans d'ancienneté, 4 ventes et 9 mandats sur douze mois. Mandat **exclusif** signé le 14/11/2025, acte authentique le 30/07/2026, **5 visites** avant achat, bien acquis **420 000 €**.
+**Situation.** Bruno, 3 ans d'ancienneté, 4 ventes et 9 mandats sur douze mois. Mandat **exclusif** signé le 14/11/2025 puis **renouvelé** le 14/05/2026 — il court donc jusqu'au 14/11/2026 et reste valide à la date de l'acte —, acte authentique le 30/07/2026, **5 visites** avant achat, bien acquis **420 000 €**.
 
 | Étape               | Détail du calcul                                   |        Résultat |
 |---------------------|----------------------------------------------------|----------------:|
@@ -252,6 +252,8 @@ La chaîne d'arrondi doit être fixée explicitement, sinon deux implémentation
 | **4. Taux final**   | `40 % × (1 + 0,06 + 0,094)` = 40 % × 1,154         |     **46,16 %** |
 | **5. Rémunération** | `46,16 % × 13 500`                                 |  **6 231,60 €** |
 | Marge entreprise    | `13 500 − 6 231,60`                                |      7 268,40 € |
+
+**Pourquoi le renouvellement est indispensable.** Un mandat de recherche vaut six mois. Signé le 14/11/2025 et jamais renouvelé, il expirait le 14/05/2026 — soit 77 jours avant l'acte : le droit à rémunération serait resté **fermé** et le montant dû **nul**, quel que soit le travail accompli. Le renouvellement du 14/05/2026 ouvre une nouvelle période de six mois, jusqu'au 14/11/2026. Le délai de 258 jours, lui, se compte depuis la signature d'origine.
 
 **Lecture de contrôle.** La rémunération de Bruno représente **1,48 % du prix du bien** (6 231,60 / 420 000). C'est l'ordre de grandeur attendu pour un chasseur, et c'est le chiffre à comparer aux 2,50–3,25 % de la colonne `taux_commission` de la base existante — voir ci-dessous.
 

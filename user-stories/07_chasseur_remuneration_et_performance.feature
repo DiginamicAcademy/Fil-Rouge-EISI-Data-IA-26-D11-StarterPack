@@ -38,4 +38,4 @@ Fonctionnalité: Rémunération du chasseur et recalcul de la performance
     Étant donné qu'un mandat de recherche arrive à échéance sans qu'une vente ait abouti
     Quand la date de fin de validité du mandat (signature + 6 mois) est atteinte
     Alors je suis invité à prendre rendez-vous avec l'acquéreur afin de renouveler le mandat
-    Et mes indicateurs de performance sont recalculés à la baisse et affichés
+    Et mes indicateurs de performance sont recalculés et affichés, sans que l'échéance fasse baisser mon score

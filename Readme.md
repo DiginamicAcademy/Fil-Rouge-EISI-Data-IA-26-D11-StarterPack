@@ -85,7 +85,7 @@ La performance est calculée suivant les critères suivants :
 * mandat exclusif ou non
 * nombre de ventes réussies
 * nombre de mandats signés
-* nombre de visites avant achat (au moins il y en a, au plus la rémunération monte)
+* nombre de visites avant achat (moins il y en a, plus la rémunération monte)
 
 > **Constat de l'entreprise :** "_Il semblerait que, malgré le grand soin apporté lors de sa création, l'organisation actuelle de la base de données ne permette pas de gérer totalement nos besoins métiers._"
 
@@ -132,7 +132,7 @@ flowchart TD
 10. une fois que l'entreprise reçoit les honoraires, le chasseur est prévenu du paiement proche de sa rémunération et de son montant, lui permettant de préparer sa facture.
 11. lorsque le chasseur a envoyé sa facture dans le système, et une fois que le système l'affiche comme vérifiée et conforme, le paiement est affiché comme programmé
 12. une fois le paiement effectué, la somme est marquée comme payée et les indicateurs de performance du chasseur sont recalculés et affichés
-13. si on n'atteint pas le point 10 avant la fin de la validité du mandat de recherche (6 mois) le chasseur est invité à prendre rendez-vous avec l'acquéreur afin de renouveler le mandat. Les indicateurs de performance sont alors recalculés à la baisse et affichés au chasseur.
+13. si on n'atteint pas le point 10 avant la fin de la validité du mandat de recherche (6 mois) le chasseur est invité à prendre rendez-vous avec l'acquéreur afin de renouveler le mandat. Les indicateurs de performance sont alors recalculés et affichés au chasseur : le mandat reste compté dans les mandats signés, aucune vente ne lui est associée, et l'échéance en elle-même ne fait pas baisser le score.
 
 ```mermaid
 flowchart TD
@@ -151,7 +151,7 @@ flowchart TD
     C10 -- Non --> C5
     C10 -- Oui --> C11["9 · Signature de l'acte notarié"]
     C11 --> C12["10-12 · Honoraires reçus → facture<br/>→ paiement → indicateurs recalculés"]
-    C4 -. "13 · mandat expiré avant l'achat" .-> C13["13 · Rendez-vous de renouvellement<br/>indicateurs revus à la baisse"]
+    C4 -. "13 · mandat expiré avant l'achat" .-> C13["13 · Rendez-vous de renouvellement<br/>indicateurs recalculés et affichés"]
     C13 --> C5
 ```
 
