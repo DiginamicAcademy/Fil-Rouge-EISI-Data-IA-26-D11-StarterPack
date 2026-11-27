@@ -277,20 +277,38 @@ Envisager les briques SI et services, incluant l'IA, permettant de réaliser le 
 
 ### 🗓️ La planification du projet — cours 2 · **BC02**
 
-Deuxième temps du fil rouge, à cheval sur le dossier technique et opérationnel que vous venez de remettre. Il ne s'agit pas de « faire un Gantt » : il s'agit de **démontrer que votre projet est pilotable** — que vous savez le découper, l'estimer, l'ordonnancer, le budgéter et en identifier les risques.
+Deuxième temps du fil rouge, à cheval sur le dossier technique et opérationnel que vous venez de remettre. Il ne s'agit pas de « faire un Gantt » : il s'agit de **démontrer que votre projet est pilotable** — qu'il est découpé, estimé, ordonnancé, budgété, et que ses risques sont identifiés. Vous partez du périmètre de votre dossier précédent : pas d'un projet imaginaire, pas d'un cas d'école.
 
-Vous partez du périmètre décrit dans le dossier précédent, pas d'un projet imaginaire.
+#### Les six pièces attendues
 
-* **WBS** — découpage en lots puis en tâches, jusqu'à un niveau où chaque tâche est estimable et affectable. Chaque tâche porte son **estimation de charge**.
-* **Réseau PERT** — enchaînements, dépendances, **chemin critique** et marges. C'est le chemin critique qui justifie vos priorités, pas l'intuition.
-* **Gantt** — le calendrier qui découle du PERT, avec jalons, dépendances et ressources affectées.
-* **Budget à trois niveaux** — par tâche, par lot, par phase : charge × taux, plus les coûts non humains (hébergement, licences, outillage). Un budget qui ne se raccroche pas à la charge est un budget décoratif.
-* **Plan de charge et lissage** — qui travaille quand, et ce qui se passe quand une ressource est surchargée.
-* **Matrice des risques projet** — gravité × probabilité, avec les mesures de prévention et un plan de repli.
+| Pièce | Ce qu'on attend précisément |
+|---|---|
+| **1. WBS** | Découpage en **lots** (6 à 8 au maximum), puis en **tâches affectables**. Trois niveaux au plus. Chaque tâche porte : un identifiant, un libellé à l'infinitif, son **livrable**, sa **charge en jours-homme** et sa **ressource**. Aucune tâche de plus de 5 j/h, aucune tâche fourre-tout. |
+| **2. Réseau PERT** | Dépendances entre tâches (fin → début), **chemin critique identifié visuellement**, **marges libres et totales calculées**. Au moins une **parallélisation justifiée** : deux tâches menées de front, avec la raison. |
+| **3. Gantt** | Construit **à partir du PERT** : chaque date doit s'expliquer par une dépendance, pas par un placement à la main. Au moins **quatre jalons** (fin d'audit, modèle cible validé, conception figée, mise en service). Ressources affectées visibles. |
+| **4. Budget à 3 niveaux** | Niveau 1 par tâche (charge × taux), niveau 2 par lot, niveau 3 par phase et total projet. **Table des taux utilisés**, avec leur justification. **Coûts non humains** listés à part : hébergement, licences, outillage. |
+| **5. Plan de charge** | Histogramme charge × ressource × semaine. Vous **identifiez les surcharges** et proposez un **lissage** : décalage, renfort, ou arbitrage de périmètre assumé. Un plan de charge plat, sans commentaire, ne démontre rien. |
+| **6. Matrice des risques** | Au moins **huit risques**, chacun avec probabilité, gravité, criticité, mesure de prévention, plan de repli et **un responsable nommé**. Les risques génériques (« retard », « dépassement ») sont refusés : un risque se rattache à une tâche ou à un lot précis. |
 
-> 📦 **Livrables :** dossier de planification (WBS · PERT · Gantt · budget à 3 niveaux · plan de charge · matrice des risques).
+#### Les trois invariants vérifiés à la correction
 
-> 💡 Le référentiel de ce cours, le cas et les modèles sont ceux du cours de planification ; reportez-vous à [`PLAN-DE-TESTS.md`](./documents%20utiles/PLAN-DE-TESTS.md) pour les tests et à [`MATRICE-DECISION.md`](./documents%20utiles/MATRICE-DECISION.md) pour les arbitrages.
+1. **Cohérence chiffrée** — total du budget = somme des lots = somme des tâches. Un écart, même minime, est une erreur de méthode.
+2. **Cohérence de graphe** — chaque tâche du WBS apparaît une fois et une seule dans le PERT et dans le Gantt. Ni tâche orpheline, ni tâche fantôme.
+3. **Traçabilité des hypothèses** — jours travaillés par mois, taux horaires, durée d'une semaine type. Une hypothèse non écrite est une hypothèse indéfendable en soutenance.
+
+#### Les pièges qui coûtent des points
+
+- Un **Gantt sans PERT** : sans chemin critique, vous ignorez ce qui décide réellement du délai.
+- Des **charges au doigt mouillé**, sans hypothèse de taux ni de productivité.
+- Un **budget décoratif**, non rattaché aux charges.
+- Un **WBS qui recopie les phases de ce Readme** au lieu de découper en tâches réelles.
+- Des **risques hors sol**, sans lien avec une tâche et sans responsable.
+
+#### Forme et rendu
+
+Un dossier unique, avec page de garde et sommaire : `DOSSIER-PLANIFICATION-<nom-equipe>.pdf` (ou `.md`). Les diagrammes doivent être **lisibles à l'écran comme à l'impression** — un PERT illisible est un PERT absent. Rendu à la fin du cours 2, le **07/12/2026**. La pondération détaillée figure dans la grille d'évaluation remise avec le sujet.
+
+> 💡 Le référentiel, le cas et les gabarits du cours de planification s'appliquent ici : WBS, PERT, Gantt et budget à trois niveaux ont été vus en séance, réutilisez vos modèles.
 
 ---
 
